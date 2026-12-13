@@ -1,0 +1,409 @@
+ 
+/* ── Settings Nav Panel ── */
+.settings-nav-panel {
+  width: 220px;
+  min-width: 220px;
+  padding: 1.25rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  position: sticky;
+  top: 2rem;
+}
+ 
+.settings-nav-heading {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  padding: 0 0.75rem;
+  margin-bottom: 0.5rem;
+}
+ 
+.settings-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.5rem;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s, color 0.15s;
+}
+ 
+.settings-nav-item:hover {
+  background: var(--bg-hover, rgba(255,255,255,0.06));
+  color: var(--text-primary);
+}
+ 
+.settings-nav-item.active {
+  background: rgba(99, 102, 241, 0.15);
+  color: var(--accent-color);
+  font-weight: 600;
+}
+ 
+.settings-nav-item.danger {
+  color: #f87171;
+}
+ 
+.settings-nav-item.danger:hover,
+.settings-nav-item.danger.active {
+  background: rgba(248, 113, 113, 0.12);
+  color: #f87171;
+}
+ 
+/* ── Main Panel ── */
+.settings-main-panel {
+  flex: 1;
+  min-width: 0;
+  padding: 2rem;
+}
+ 
+/* ── Section Header ── */
+.settings-section-header {
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color);
+}
+ 
+.settings-section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.3rem;
+}
+ 
+.settings-section-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+ 
+/* ── Fields ── */
+.settings-field {
+  margin-bottom: 1.25rem;
+}
+ 
+.settings-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.4rem;
+}
+ 
+.settings-hint {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0 0 0.5rem;
+  line-height: 1.5;
+}
+ 
+.settings-input {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  background: var(--bg-dark, #0f1117);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+ 
+.settings-input:focus {
+  border-color: var(--accent-color);
+}
+ 
+.settings-input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+ 
+.settings-textarea {
+  resize: vertical;
+  min-height: 90px;
+  line-height: 1.6;
+}
+ 
+.settings-select {
+  appearance: none;
+  cursor: pointer;
+}
+ 
+/* ── Two-column row ── */
+.settings-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+ 
+@media (max-width: 600px) {
+  .settings-row {
+    grid-template-columns: 1fr;
+  }
+}
+ 
+/* ── Password field with eye toggle ── */
+.settings-password-field {
+  position: relative;
+}
+ 
+.settings-password-field .settings-input {
+  padding-right: 2.75rem;
+}
+ 
+.settings-eye {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  transition: color 0.15s;
+}
+ 
+.settings-eye:hover {
+  color: var(--text-primary);
+}
+ 
+/* ── Avatar row ── */
+.settings-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: var(--bg-dark, #0f1117);
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-color);
+}
+ 
+.settings-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-color), #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+}
+ 
+.settings-avatar-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 0.2rem;
+}
+ 
+.settings-avatar-email {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+ 
+/* ── Notification toggles ── */
+.settings-notif-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+ 
+.settings-notif-row:last-of-type {
+  border-bottom: none;
+}
+ 
+.settings-toggle {
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  border: none;
+  background: var(--border-color);
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.2s;
+  padding: 0;
+}
+ 
+.settings-toggle.on {
+  background: var(--accent-color);
+}
+ 
+.settings-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+  display: block;
+}
+ 
+.settings-toggle.on .settings-toggle-thumb {
+  transform: translateX(20px);
+}
+ 
+/* ── Theme selector ── */
+.settings-theme-row {
+  display: flex;
+  gap: 0.75rem;
+}
+ 
+.settings-theme-btn {
+  flex: 1;
+  padding: 0.65rem;
+  border-radius: 0.5rem;
+  border: 2px solid var(--border-color);
+  background: var(--bg-dark, #0f1117);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+ 
+.settings-theme-btn.active {
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+  font-weight: 600;
+}
+ 
+/* ── Accent colour swatches ── */
+.settings-accent-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+ 
+.settings-accent-swatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+  padding: 0;
+}
+ 
+.settings-accent-swatch:hover {
+  transform: scale(1.15);
+}
+ 
+.settings-accent-swatch.active {
+  border-color: #fff;
+  transform: scale(1.15);
+}
+ 
+/* ── Danger Zone cards ── */
+.settings-danger-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  border-radius: 0.75rem;
+  background: rgba(248, 113, 113, 0.05);
+  margin-bottom: 1rem;
+}
+ 
+.settings-danger-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #f87171;
+  background: transparent;
+  color: #f87171;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, color 0.15s;
+  flex-shrink: 0;
+}
+ 
+.settings-danger-btn:hover {
+  background: #f87171;
+  color: #fff;
+}
+ 
+/* ── Save button ── */
+.settings-save-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.5rem;
+  background: linear-gradient(135deg, var(--accent-color), #8b5cf6);
+  color: #fff;
+  border: none;
+  border-radius: 0.625rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+ 
+.settings-save-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+ 
+.settings-save-btn:active {
+  transform: translateY(0);
+}
+ 
+/* ── Toast ── */
+.settings-toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  z-index: 9999;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+}
+ 
+.settings-toast.success {
+  background: #10b981;
+  color: #fff;
+}
+ 
+.settings-toast.error {
+  background: #f43f5e;
+  color: #fff;
+}
